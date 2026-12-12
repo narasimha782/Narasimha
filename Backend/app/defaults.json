@@ -1,0 +1,121 @@
+{
+  "settings": {
+    "company": "Narasimha Solutions",
+    "tz": "Asia/Kolkata (IST)",
+    "address": "Level 4, Tech Park, Salem, Tamil Nadu",
+    "workDays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "shiftStart": "10:00",
+    "shiftEnd": "18:00",
+    "graceMinutes": 15,
+    "lateMarksPerMonth": 3,
+    "fullDayHours": 8,
+    "halfDayHours": 4,
+    "geofence": false,
+    "faceId": true
+  },
+  "timetable": {
+    "officeStart": "10:00",
+    "officeEnd": "18:00",
+    "breakAlerts": true,
+    "leadMinutes": 5,
+    "slots": [
+      {
+        "id": "t1",
+        "label": "Work Session \u2013 1",
+        "kind": "work",
+        "start": "10:00",
+        "end": "11:30",
+        "notify": false
+      },
+      {
+        "id": "t2",
+        "label": "Tea Break",
+        "kind": "tea",
+        "start": "11:30",
+        "end": "11:40",
+        "notify": true
+      },
+      {
+        "id": "t3",
+        "label": "Work Session \u2013 2",
+        "kind": "work",
+        "start": "11:40",
+        "end": "13:30",
+        "notify": false
+      },
+      {
+        "id": "t4",
+        "label": "Lunch Break",
+        "kind": "lunch",
+        "start": "13:30",
+        "end": "14:10",
+        "notify": true
+      },
+      {
+        "id": "t5",
+        "label": "Work Session \u2013 3",
+        "kind": "work",
+        "start": "14:10",
+        "end": "16:00",
+        "notify": false
+      },
+      {
+        "id": "t6",
+        "label": "Tea Break",
+        "kind": "tea",
+        "start": "16:00",
+        "end": "16:10",
+        "notify": true
+      },
+      {
+        "id": "t7",
+        "label": "Work Session \u2013 4",
+        "kind": "work",
+        "start": "16:10",
+        "end": "18:00",
+        "notify": false
+      }
+    ],
+    "policy": [
+      "All employees should be available and ready to start work by office start time.",
+      "Break timing should be followed as per the timetable.",
+      "Complete assigned tasks and wrap up by office end time."
+    ]
+  },
+  "perms": {
+    "Employee": {
+      "viewOwn": true,
+      "viewAll": false,
+      "editAttendance": false,
+      "applyLeave": true,
+      "approveLeave": false,
+      "manageUsers": false,
+      "manageSettings": false
+    },
+    "HR": {
+      "viewOwn": true,
+      "viewAll": true,
+      "editAttendance": true,
+      "applyLeave": true,
+      "approveLeave": true,
+      "manageUsers": false,
+      "manageSettings": false
+    },
+    "Admin": {
+      "viewOwn": true,
+      "viewAll": true,
+      "editAttendance": true,
+      "applyLeave": true,
+      "approveLeave": true,
+      "manageUsers": true,
+      "manageSettings": true
+    }
+  },
+  "assign": {}
+}

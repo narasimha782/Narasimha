@@ -1,0 +1,8 @@
+import { useState } from 'react';
+import { Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, Stack, Avatar } from '@mui/material';
+import { useApp } from '../context/AppContext';
+export default function EditProfile(){
+ const {user,role,updateProfile,toast}=useApp(); const [open,setOpen]=useState(false);const [form,setForm]=useState({});
+ const fields=['phone','address','emergencyContact',...(role==='hr'?['name']:[])];
+ return <><Button sx={{my:1}} variant="outlined" onClick={()=>{setForm({...user});setOpen(true)}}>Edit Profile</Button><Dialog open={open} onClose={()=>setOpen(false)} fullWidth maxWidth="sm"><DialogTitle>Edit Profile</DialogTitle><DialogContent><Stack spacing={2} sx={{pt:1}}><Avatar src={form.photo}>{form.name?.[0]}</Avatar><Button component="label">Change profile photo<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>1000000){toast('Choose an image under 1 MB','error');return;}const r=new FileReader();r.onload=()=>setForm(v=>({...v,photo:r.result}));r.readAsDataURL(f)}}/></Button>{['id','email',...(role==='employee'?['dept','designation']:[])].map(k=><TextField key={k} label={k} value={form[k]||''} disabled/>)}{fields.map(k=><TextField key={k} label={{phone:'Phone number',address:'Address',emergencyContact:'Emergency contact',name:'Full name'}[k]} value={form[k]||''} onChange={e=>setForm(v=>({...v,[k]:e.target.value}))}/>)}</Stack></DialogContent><DialogActions><Button onClick={()=>setOpen(false)}>Cancel</Button><Button variant="contained" onClick={async()=>{if((await updateProfile(form)).ok)setOpen(false)}}>Save Changes</Button></DialogActions></Dialog></>;
+}
