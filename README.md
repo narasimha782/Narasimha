@@ -1,4 +1,4 @@
-# MinTX WorkTrack — integrated development build
+NarasimhaSolutions— integrated development build
 
 Original React screens/assets retained. Backend uses FastAPI and MongoDB, with a role-scoped state API and explicit server actions. No demo accounts are seeded. Initial admin is created on first startup. All employee/HR accounts must be created by authorized staff.
 
